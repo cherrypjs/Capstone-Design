@@ -72,17 +72,19 @@
 
   function onKey(e: KeyboardEvent) {
     if (app.route.name !== 'search') return;
+    const el = e.target as HTMLElement;
     const inBox = e.target === box;
-    const typing = !inBox && (e.target as HTMLElement)?.closest?.('input, textarea, select');
-    if (typing) return;
-    // 붙여넣기 칸 안에서는 Ctrl+↑↓ 로, 밖에서는 ↑↓ 로 결과 이동
-    if (e.key === 'ArrowDown' && (!inBox || e.ctrlKey)) {
+    // 검색 칸(붙여넣기·기종·호기) 안에서는 Ctrl+↑↓·Ctrl+Enter, 밖에서는 ↑↓·Enter 로 결과 이동
+    const inQuery = !!el?.closest?.('.query');
+    if (!inQuery && el?.closest?.('input, textarea, select')) return;
+    const ok = !inQuery || e.ctrlKey || e.metaKey;
+    if (e.key === 'ArrowDown' && ok) {
       e.preventDefault();
       move(1);
-    } else if (e.key === 'ArrowUp' && (!inBox || e.ctrlKey)) {
+    } else if (e.key === 'ArrowUp' && ok) {
       e.preventDefault();
       move(-1);
-    } else if (e.key === 'Enter' && (!inBox || e.ctrlKey) && search.selected >= 0) {
+    } else if (e.key === 'Enter' && ok && search.selected >= 0) {
       e.preventDefault();
       open(search.selected);
     } else if (e.key === 'Escape' && inBox && search.text) {

@@ -9,6 +9,12 @@
 조치 후 [이 내용으로 새 케이스 등록] → 공유폴더에 JSON 1건 저장 → 다른 PC가 다음 동기화 때 받음
 ```
 
+| 로그 붙여넣기 → 유사 케이스 | 상세 (겹치는 로그 줄 강조) | 검색 내용으로 새 등록 |
+|---|---|---|
+| ![검색](docs/screenshots/1-search.png) | ![상세](docs/screenshots/2-case.png) | ![등록](docs/screenshots/3-new-case.png) |
+
+(화면의 데이터는 `samples/` 의 합성 데이터)
+
 ## 사용자용
 
 ### 설치·배포
