@@ -318,7 +318,7 @@ impl Index {
         Ok(rows)
     }
 
-    /// 후보들의 상세 + 특징 읽기
+    /// 후보들의 상세 + 특징 읽기. 돌려주는 순서는 `rids` 순서 그대로 (최근 목록이 이 순서에 기댐).
     pub fn load_rows(&self, rids: &[i64]) -> Result<Vec<IndexedRow>> {
         let mut out = Vec::with_capacity(rids.len());
         for chunk in rids.chunks(500) {
@@ -354,6 +354,9 @@ impl Index {
                 });
             }
         }
+        // SQL 의 IN (...) 은 순서를 보장하지 않으므로 요청 순서로 되돌림
+        let pos: std::collections::HashMap<i64, usize> = rids.iter().enumerate().map(|(i, r)| (*r, i)).collect();
+        out.sort_by_key(|r| pos.get(&r.rid).copied().unwrap_or(usize::MAX));
         Ok(out)
     }
 

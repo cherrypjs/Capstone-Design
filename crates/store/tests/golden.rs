@@ -67,3 +67,19 @@ fn copy_dir(from: &Path, to: &Path) {
         }
     }
 }
+
+#[test]
+fn recent_list_is_newest_first() {
+    let local = tempfile::tempdir().unwrap();
+    let share = local.path().join("share");
+    copy_dir(&samples().join("share"), &share);
+    let mut st = Store::open(&share, &local.path().join("index.sqlite"), "test").unwrap();
+    st.sync(SyncMode::Full).unwrap();
+    let r = st.search(&SearchQuery::default()).unwrap();
+    assert_eq!(r.mode, "recent");
+    assert!(r.hits.len() >= 30);
+    let times: Vec<&str> = r.hits.iter().map(|h| h.updated_at.as_str()).collect();
+    let mut sorted = times.clone();
+    sorted.sort_by(|a, b| b.cmp(a));
+    assert_eq!(times, sorted, "최근 목록이 수정 시각 내림차순이 아님");
+}

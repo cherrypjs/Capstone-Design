@@ -3,7 +3,7 @@
   "productName": "TDFix",
   "mainBinaryName": "TDFix",
   "version": "0.1.0",
-  "identifier": "local.tdfix.app",
+  "identifier": "local.tdfix.desktop",
   "build": {
     "frontendDist": "../ui/dist",
     "devUrl": "http://localhost:5173",
