@@ -1,0 +1,24 @@
+{
+  "id": "01K5ABGYE05Y6XX9CBHPGFAMH9",
+  "rev": 1,
+  "created_at": "2025-09-17T07:50:00+09:00",
+  "updated_at": "2025-09-17T07:50:00+09:00",
+  "author": "최동현",
+  "equip_model": "DA-200",
+  "equip_unit": "3호기",
+  "process": "Die Attach",
+  "error_codes": [
+    "ALM230"
+  ],
+  "symptom": "이젝터 핀 높이 에러, 다이 크랙",
+  "raw_log": "2025-09-17 07:33:20.000 [ERR] ALM-230 Ejector pin height error: 0.412mm (set 0.300mm)\n2025-09-17 07:33:22.137 [WRN] Die crack detected by post-bond inspection",
+  "cause": "이젝터 핀 끝 마모로 높이 편차",
+  "action": "이젝터 핀 4ea 교체, 핀 높이 0.30mm 재설정",
+  "parts": [
+    "Ejector pin"
+  ],
+  "downtime_min": 55,
+  "status": "resolved",
+  "tags": [],
+  "deleted": false
+}

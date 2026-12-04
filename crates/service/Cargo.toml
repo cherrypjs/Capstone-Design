@@ -1,0 +1,16 @@
+[package]
+name = "tdfix-service"
+description = "TDFix 앱 서비스 계층: 설정, 저장소, 백그라운드 동기화, 화면용 API 디스패치 (Tauri·개발 서버 공용)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+tdfix-core.workspace = true
+tdfix-store.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

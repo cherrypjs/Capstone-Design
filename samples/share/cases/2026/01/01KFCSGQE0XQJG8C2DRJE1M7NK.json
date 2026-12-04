@@ -1,0 +1,25 @@
+{
+  "id": "01KFCSGQE0XQJG8C2DRJE1M7NK",
+  "rev": 1,
+  "created_at": "2026-01-20T13:10:00+09:00",
+  "updated_at": "2026-01-20T13:10:00+09:00",
+  "author": "김민수",
+  "equip_model": "DA-200",
+  "equip_unit": "1호기",
+  "process": "Die Attach",
+  "error_codes": [
+    "ALM215"
+  ],
+  "symptom": "웨이퍼 맵 불일치로 다이를 못 찾음",
+  "raw_log": "2026-01-20 13:01:10.000 [ERR] ALM-215 Wafer map load fail: \\\\MAPSRV\\maps\\W1188-03.map not found\n2026-01-20 13:01:13.137 [ERR] ALM-215 Die not found at map origin (row 0 col 0)",
+  "cause": "MES 맵 서버 경로 변경 후 설비 경로 미반영",
+  "action": "맵 서버 경로 파라미터 수정, 맵 재다운로드",
+  "parts": [],
+  "downtime_min": 15,
+  "status": "resolved",
+  "tags": [
+    "MES",
+    "맵"
+  ],
+  "deleted": false
+}

@@ -1,0 +1,15 @@
+[package]
+name = "tdfix-app"
+description = "TDFix 장비 에러 조치이력 검색기 (데스크톱 앱)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+serde_json.workspace = true
+tdfix-service.workspace = true

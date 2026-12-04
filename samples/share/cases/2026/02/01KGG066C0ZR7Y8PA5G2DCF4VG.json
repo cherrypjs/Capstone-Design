@@ -1,0 +1,24 @@
+{
+  "id": "01KGG066C0ZR7Y8PA5G2DCF4VG",
+  "rev": 1,
+  "created_at": "2026-02-03T05:20:00+09:00",
+  "updated_at": "2026-02-03T05:20:00+09:00",
+  "author": "최동현",
+  "equip_model": "TH-8",
+  "equip_unit": "1호기",
+  "process": "Test",
+  "error_codes": [
+    "ALM710"
+  ],
+  "symptom": "인풋 셔틀 자재 걸림 반복",
+  "raw_log": "2026-02-03 05:05:10.000 [ERR] ALM-710 Jam at input shuttle sensor S12\n2026-02-03 05:05:40.137 [ERR] ALM-710 Jam at input shuttle sensor S12",
+  "cause": "셔틀 감지 센서 S12 렌즈 오염",
+  "action": "센서 S12 청소 및 감도 재조정",
+  "parts": [],
+  "downtime_min": 10,
+  "status": "resolved",
+  "tags": [
+    "센서"
+  ],
+  "deleted": false
+}

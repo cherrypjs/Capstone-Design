@@ -1,0 +1,24 @@
+{
+  "id": "01KWXRWA20Z7WCJREA98XWDNYJ",
+  "rev": 1,
+  "created_at": "2026-07-07T16:50:00+09:00",
+  "updated_at": "2026-07-07T16:50:00+09:00",
+  "author": "최동현",
+  "equip_model": "SAW-3",
+  "equip_unit": "3호기",
+  "process": "Saw",
+  "error_codes": [
+    "ERR45"
+  ],
+  "symptom": "척 테이블 진공 저하",
+  "raw_log": "2026-07-07 16:40:30.000 [ERR] ERR-45 Chuck table vacuum low: -55kPa (min -75kPa)\n2026-07-07 16:40:33.137 [INF] Wafer unload aborted",
+  "cause": "척 테이블 다공판(포러스) 실리콘 슬러지 막힘",
+  "action": "척 테이블 세정, 포러스 플레이트 역세척",
+  "parts": [],
+  "downtime_min": 30,
+  "status": "resolved",
+  "tags": [
+    "진공"
+  ],
+  "deleted": false
+}

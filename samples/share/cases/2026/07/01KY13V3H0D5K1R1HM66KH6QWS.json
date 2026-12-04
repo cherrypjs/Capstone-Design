@@ -1,0 +1,26 @@
+{
+  "id": "01KY13V3H0D5K1R1HM66KH6QWS",
+  "rev": 1,
+  "created_at": "2026-07-21T10:15:00+09:00",
+  "updated_at": "2026-07-21T10:15:00+09:00",
+  "author": "최동현",
+  "equip_model": "WB-A100",
+  "equip_unit": "3호기",
+  "process": "Wire Bond",
+  "error_codes": [
+    "E1210"
+  ],
+  "symptom": "NSOP (패드 미접합) 알람 다발",
+  "raw_log": "2026-07-21 09:58:30.000 [INF] Lot start LOT EF33018\n2026-07-21 09:59:14.137 [ERR] E1210 NSOP detected at bond 2 die 14\n2026-07-21 09:59:23.274 [ERR] E1210 NSOP detected at bond 2 die 15\n2026-07-21 09:59:24.411 [WRN] Heat block temperature 182.4C (set 220.0C)\n2026-07-21 09:59:26.548 [INF] Machine stop by NSOP count 3",
+  "cause": "히트블록 히터 카트리지 단선으로 온도 저하",
+  "action": "히터 카트리지 교체 후 온도 220℃ 안정화 확인, 샘플 본딩 풀테스트 OK",
+  "parts": [
+    "Heater cartridge"
+  ],
+  "downtime_min": 120,
+  "status": "resolved",
+  "tags": [
+    "온도"
+  ],
+  "deleted": false
+}

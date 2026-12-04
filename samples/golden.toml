@@ -1,0 +1,137 @@
+# 검색 정답 세트 (samples/generate.py 가 생성)
+# 이 검색어·로그로 찾으면 expect 의 케이스가 상위 5위 안에 있어야 함.
+# 실행: cargo run -p tdfix-cli -- --share samples/share eval samples/golden.toml
+
+[[case]]
+name = "WB E1023 재발 로그 (시각·LOT·값 다름)"
+query_file = "logs/wb_e1023_new.log"
+equip_model = "WB-A100"
+expect = ["01KKD47GW0N89WRR5RRKQ4D4BY"]  # wb_e1023_capillary
+
+[[case]]
+name = "WB E1023 + USG 경고 → USG 케이스가 위"
+query_file = "logs/wb_e1023_usg_new.log"
+expect = ["01KT3BH13071HYB77RE9BPGW6B"]  # wb_e1023_usg
+
+[[case]]
+name = "알람 문구만 (시각 없이 화면에서 복사)"
+query = '''[ERR] E1107 Wire feed error: tail length short 0.18mm (min 0.30mm)'''
+expect = ["01KPGD3NW0KA2MJDENPYE98CHK"]  # wb_e1107_wirefeed
+
+[[case]]
+name = "코드만 입력"
+query = '''E1650'''
+expect = ["01M3WAHC6012FSM7FDF9Y2VG0S"]  # wb_e1650_servo
+
+[[case]]
+name = "NSOP 로그 일부"
+query_file = "logs/wb_nsop.log"
+expect = ["01KY13V3H0D5K1R1HM66KH6QWS"]  # wb_e1210_nsop
+
+[[case]]
+name = "DA 진공 저하 + 콜렛 표시"
+query_file = "logs/da_vac_collet.log"
+equip_model = "DA-200"
+expect = ["01KRCYK680W7XGDQ1JJRQKH4ND"]  # da_alm102_collet
+
+[[case]]
+name = "DA 진공 저하 + 공급 압력 경고 → 필터 케이스"
+query_file = "logs/da_vac_filter.log"
+equip_model = "DA-200"
+expect = ["01M0VSS1J017PBF9ZSRF1057F1"]  # da_alm102_filter
+
+[[case]]
+name = "맵 로드 실패 (경로·웨이퍼 다름)"
+query = '''ALM-215 Wafer map load fail: \\MAPSRV\maps\W7777-11.map not found'''
+expect = ["01KFCSGQE0XQJG8C2DRJE1M7NK"]  # da_alm215_map
+
+[[case]]
+name = "이젝터 핀 높이"
+query = '''Ejector pin height error 0.398mm'''
+expect = ["01K5ABGYE05Y6XX9CBHPGFAMH9"]  # da_alm230_ejector
+
+[[case]]
+name = "에폭시 도포량 부족 (한글)"
+query = '''에폭시 도포량 부족'''
+expect = ["01KN5XHTC0RVTSZWA4PTNJ2YSX"]  # da_alm318_epoxy
+
+[[case]]
+name = "블레이드 파손 (한글)"
+query = '''블레이드 파손'''
+expect = ["01KWCE47N0WXGNC37616AHEDQW"]  # saw_err52_blade
+
+[[case]]
+name = "블레이드 파손 로그"
+query_file = "logs/saw_bbd.log"
+equip_model = "SAW-3"
+expect = ["01KWCE47N0WXGNC37616AHEDQW"]  # saw_err52_blade
+
+[[case]]
+name = "절삭수 유량 (영문 일부)"
+query = '''Cutting water flow low'''
+expect = ["01KMP1E1W0ST8ED0XN6Q16A75B"]  # saw_err61_water
+
+[[case]]
+name = "스핀들 과부하"
+query = '''ERR-17 Spindle overload Z1'''
+expect = ["01KBY59C40WSFEPXNHCJ345DPK"]  # saw_err17_spindle
+
+[[case]]
+name = "칩핑 (한글 2글자)"
+query = '''칩핑'''
+expect = ["01M2HE3H30MCJR65AT1NY34YTJ"]  # saw_err33_kerf
+
+[[case]]
+name = "금형 온도 이탈 로그"
+query_file = "logs/md_temp.log"
+expect = ["01KSRWG6P0XZSWVH8Y2ES3XJ1C"]  # md_e2001_temp
+
+[[case]]
+name = "미충진 (한글)"
+query = '''미충진 트랜스퍼 압력'''
+expect = ["01KZRB37G0AQE146FFQW1J2KAS"]  # md_e2014_pressure
+
+[[case]]
+name = "소켓 접촉 불량 (한글)"
+query = '''소켓 접촉 불량'''
+expect = ["01M88GAX70Q18SV8WJTQE5Z1NS"]  # th_alm722_socket
+
+[[case]]
+name = "소크 챔버 온도"
+query = '''ALM-735 Soak chamber over temperature 128.0C'''
+expect = ["01KV65AGE01PYXW5BV0EFCDQZW"]  # th_alm735_soak
+
+[[case]]
+name = "GPIB 타임아웃"
+query = '''Tester communication timeout'''
+expect = ["01M3RNT0Y07YM2SJCREV4H7HNS"]  # th_alm760_comm
+
+[[case]]
+name = "코드 없는 증상: 진공 센서"
+query = '''진공 센서 이상'''
+expect = ["01M4J41Y00TVC44Z0DP1R4Q67W"]  # da_nocode_vacsensor
+
+[[case]]
+name = "코드 없는 증상: 볼 사이즈"
+query = '''볼 사이즈 불균일'''
+expect = ["01KQ8SK8M0V25VJMA3Y6Q14X5F"]  # wb_nocode_ballsize
+
+[[case]]
+name = "코드 없는 증상: 이상음"
+query = '''모터 이상음'''
+expect = ["01M6E63220MMMGPR0WDS0ASZ82"]  # saw_nocode_noise
+
+[[case]]
+name = "붙여 쓴 한글: 에폭시번짐"
+query = '''에폭시번짐'''
+expect = ["01KJXPZTR0NW1VCQMP3FP4J04E"]  # da_nocode_epoxybleed
+
+[[case]]
+name = "서보 알람 (코드 표기 다름)"
+query = '''e1650 xy table servo alarm axis=Y code=AL.16'''
+expect = ["01M3WAHC6012FSM7FDF9Y2VG0S"]  # wb_e1650_servo
+
+[[case]]
+name = "세타 정렬"
+query = '''ALM 511 theta align fail'''
+expect = ["01M5ZX62Z06Y3B8F1Y2KVVAMBG"]  # da_alm511_theta

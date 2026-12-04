@@ -1,0 +1,24 @@
+{
+  "id": "01M7CNPHG0TZCRDKTEM8X58VS1",
+  "rev": 1,
+  "created_at": "2026-11-14T18:20:00+09:00",
+  "updated_at": "2026-11-14T18:20:00+09:00",
+  "author": "박지훈",
+  "equip_model": "DA-200",
+  "equip_unit": "1호기",
+  "process": "Die Attach",
+  "error_codes": [
+    "ALM402"
+  ],
+  "symptom": "본드헤드 Z축 과부하",
+  "raw_log": "2026-11-14 18:05:30.000 [ERR] ALM-402 Bond head Z axis overload: torque 128% (limit 110%)\n2026-11-14 18:06:10.137 [ERR] ALM-402 Bond head Z axis overload: torque 131% (limit 110%)",
+  "cause": "Z축 LM 가이드 윤활 부족",
+  "action": "Z축 가이드 청소 및 그리스 도포, 토크 85% 확인",
+  "parts": [],
+  "downtime_min": 70,
+  "status": "resolved",
+  "tags": [
+    "윤활"
+  ],
+  "deleted": false
+}

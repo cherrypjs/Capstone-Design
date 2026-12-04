@@ -1,0 +1,24 @@
+{
+  "id": "01K949CJ80M03DC0EJ8VW3AMHA",
+  "rev": 1,
+  "created_at": "2025-11-03T16:20:00+09:00",
+  "updated_at": "2025-11-03T16:20:00+09:00",
+  "author": "김민수",
+  "equip_model": "WB-A100",
+  "equip_unit": "2호기",
+  "process": "Wire Bond",
+  "error_codes": [
+    "E1311"
+  ],
+  "symptom": "NSOL (리드 미접합) 발생",
+  "raw_log": "2025-11-03 16:01:12.000 [ERR] E1311 NSOL detected at bond 1 lead 22\n2025-11-03 16:01:15.137 [WRN] Window clamp pressure low: 0.18MPa\n2025-11-03 16:01:45.274 [ERR] E1311 NSOL detected at bond 1 lead 23",
+  "cause": "윈도우 클램프 마모로 리드프레임 들뜸",
+  "action": "윈도우 클램프 교체, 클램프 압력 0.30MPa 재설정",
+  "parts": [
+    "Window clamp"
+  ],
+  "downtime_min": 60,
+  "status": "resolved",
+  "tags": [],
+  "deleted": false
+}

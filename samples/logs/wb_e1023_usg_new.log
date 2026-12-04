@@ -1,0 +1,3 @@
+2026-12-03 08:20:00.000 [ERR] E1023 Bond force over limit: 147.7g (limit 140.0g) unit=5
+2026-12-03 08:20:02.137 [WRN] USG output current low: 58mA (min 80mA)
+2026-12-03 08:20:03.274 [WRN] USG impedance out of range: 21.0ohm

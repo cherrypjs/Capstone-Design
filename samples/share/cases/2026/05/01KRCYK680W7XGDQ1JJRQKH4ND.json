@@ -1,0 +1,26 @@
+{
+  "id": "01KRCYK680W7XGDQ1JJRQKH4ND",
+  "rev": 1,
+  "created_at": "2026-05-12T11:00:00+09:00",
+  "updated_at": "2026-05-12T11:00:00+09:00",
+  "author": "이수진",
+  "equip_model": "DA-200",
+  "equip_unit": "1호기",
+  "process": "Die Attach",
+  "error_codes": [
+    "ALM102"
+  ],
+  "symptom": "픽업 진공 저하 알람, 다이 떨어뜨림",
+  "raw_log": "2026-05-12 10:44:03.000 [INF] Wafer load WF W2345-07 map ok\n2026-05-12 10:44:22.137 [ERR] ALM-102 Pick-up vacuum low: -32.5kPa (min -60.0kPa) collet #2\n2026-05-12 10:44:24.274 [WRN] Die drop detected after pick\n2026-05-12 10:44:34.411 [ERR] ALM-102 Pick-up vacuum low: -30.1kPa (min -60.0kPa) collet #2",
+  "cause": "콜렛 흡착홀 막힘 (에폭시 잔여물)",
+  "action": "콜렛 교체, 흡착 라인 에어 블로우",
+  "parts": [
+    "Collet"
+  ],
+  "downtime_min": 30,
+  "status": "resolved",
+  "tags": [
+    "진공"
+  ],
+  "deleted": false
+}

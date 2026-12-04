@@ -1,0 +1,27 @@
+{
+  "id": "01KN5XHTC0RVTSZWA4PTNJ2YSX",
+  "rev": 1,
+  "created_at": "2026-04-02T10:40:00+09:00",
+  "updated_at": "2026-04-02T10:40:00+09:00",
+  "author": "이수진",
+  "equip_model": "DA-200",
+  "equip_unit": "2호기",
+  "process": "Die Attach",
+  "error_codes": [
+    "ALM318"
+  ],
+  "symptom": "에폭시 도포량 부족 알람",
+  "raw_log": "2026-04-02 10:25:00.000 [ERR] ALM-318 Epoxy dispense volume low: 0.62mg (min 0.80mg)\n2026-04-02 10:25:05.137 [WRN] Syringe pressure 0.21MPa\n2026-04-02 10:25:14.274 [ERR] ALM-318 Epoxy dispense volume low: 0.58mg (min 0.80mg)",
+  "cause": "디스펜서 노즐 부분 경화로 막힘",
+  "action": "노즐 교체, 에폭시 시린지 신품 교체, 도포량 0.9mg 확인",
+  "parts": [
+    "Nozzle",
+    "Epoxy syringe"
+  ],
+  "downtime_min": 35,
+  "status": "resolved",
+  "tags": [
+    "에폭시"
+  ],
+  "deleted": false
+}

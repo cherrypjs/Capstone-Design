@@ -1,0 +1,22 @@
+{
+  "id": "01M5ZX62Z06Y3B8F1Y2KVVAMBG",
+  "rev": 1,
+  "created_at": "2026-10-28T09:05:00+09:00",
+  "updated_at": "2026-10-28T09:05:00+09:00",
+  "author": "김민수",
+  "equip_model": "DA-200",
+  "equip_unit": "3호기",
+  "process": "Die Attach",
+  "error_codes": [
+    "ALM511"
+  ],
+  "symptom": "웨이퍼 테이블 세타 정렬 실패",
+  "raw_log": "2026-10-28 08:50:00.000 [ERR] ALM-511 Wafer table theta align fail: 0.82deg (max 0.50deg)\n2026-10-28 08:50:02.137 [INF] Retry align 2/2 fail",
+  "cause": "웨이퍼 링 프레임 변형",
+  "action": "링 프레임 교체 후 재정렬. 동일 LOT 프레임 전수 점검 요청",
+  "parts": [],
+  "downtime_min": 20,
+  "status": "workaround",
+  "tags": [],
+  "deleted": false
+}

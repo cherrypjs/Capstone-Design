@@ -1,0 +1,27 @@
+{
+  "id": "01KBY59C40WSFEPXNHCJ345DPK",
+  "rev": 1,
+  "created_at": "2025-12-08T14:00:00+09:00",
+  "updated_at": "2025-12-08T14:00:00+09:00",
+  "author": "박지훈",
+  "equip_model": "SAW-3",
+  "equip_unit": "2호기",
+  "process": "Saw",
+  "error_codes": [
+    "ERR17"
+  ],
+  "symptom": "스핀들 전류 과다, 이상음",
+  "raw_log": "2025-12-08 13:45:21.000 [WRN] Spindle Z2 current 4.8A (normal 3.2A)\n2025-12-08 13:45:51.137 [ERR] ERR-17 Spindle overload Z2\n2025-12-08 13:45:52.274 [INF] Spindle Z2 stop",
+  "cause": "스핀들 베어링 손상 (에어 베어링 오염)",
+  "action": "스핀들 Z2 교체 (예비품), 고장 스핀들 메이커 수리 의뢰",
+  "parts": [
+    "Spindle"
+  ],
+  "downtime_min": 240,
+  "status": "resolved",
+  "tags": [
+    "스핀들",
+    "고비용"
+  ],
+  "deleted": false
+}

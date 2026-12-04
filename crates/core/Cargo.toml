@@ -1,0 +1,14 @@
+[package]
+name = "tdfix-core"
+description = "TDFix 검색 코어: 케이스 모델, 에러코드 추출, 로그 정규화, 점수 계산 (GUI·파일 의존 없음)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+serde.workspace = true
+serde_json.workspace = true
+toml.workspace = true
+regex.workspace = true
+chrono.workspace = true
+thiserror.workspace = true

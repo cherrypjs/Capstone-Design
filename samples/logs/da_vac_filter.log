@@ -1,0 +1,3 @@
+2026-12-02 10:00:00.000 [ERR] ALM-102 Pick-up vacuum low: -44.0kPa (min -60.0kPa) collet #1
+2026-12-02 10:00:02.137 [WRN] Vacuum ejector supply pressure low: 0.36MPa (min 0.45MPa)
+2026-12-02 10:00:03.274 [WRN] Vacuum filter differential pressure high

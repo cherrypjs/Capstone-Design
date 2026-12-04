@@ -1,0 +1,24 @@
+{
+  "id": "01M2HE3H30MCJR65AT1NY34YTJ",
+  "rev": 1,
+  "created_at": "2026-09-15T11:25:00+09:00",
+  "updated_at": "2026-09-15T11:25:00+09:00",
+  "author": "김민수",
+  "equip_model": "SAW-3",
+  "equip_unit": "1호기",
+  "process": "Saw",
+  "error_codes": [
+    "ERR33"
+  ],
+  "symptom": "커프 체크 NG, 칩핑 증가",
+  "raw_log": "2026-09-15 11:10:40.000 [ERR] ERR-33 Kerf check NG: chipping 28um (max 20um) ch2\n2026-09-15 11:10:42.137 [WRN] Kerf width 38um (target 32um)",
+  "cause": "블레이드 날 무뎌짐 (글레이징)",
+  "action": "드레싱 보드로 블레이드 드레싱, 이송속도 10% 감속",
+  "parts": [],
+  "downtime_min": 15,
+  "status": "resolved",
+  "tags": [
+    "블레이드"
+  ],
+  "deleted": false
+}

@@ -1,0 +1,27 @@
+{
+  "id": "01KKD47GW0N89WRR5RRKQ4D4BY",
+  "rev": 1,
+  "created_at": "2026-03-11T09:20:00+09:00",
+  "updated_at": "2026-03-11T09:20:00+09:00",
+  "author": "김민수",
+  "equip_model": "WB-A100",
+  "equip_unit": "3호기",
+  "process": "Wire Bond",
+  "error_codes": [
+    "E1023"
+  ],
+  "symptom": "본딩 후 Bond force 알람 연속 발생, 볼 찌그러짐",
+  "raw_log": "2026-03-11 09:02:11.000 [INF] Lot start LOT AB12345 recipe=RCP-018\n2026-03-11 09:02:42.137 [INF] Bond cycle 1520 ok\n2026-03-11 09:02:54.274 [ERR] E1023 Bond force over limit: 151.8g (limit 140.0g) unit=3\n2026-03-11 09:02:55.411 [INF] Bond head stop\n2026-03-11 09:03:36.548 [ERR] E1023 Bond force over limit: 149.2g (limit 140.0g) unit=3\n2026-03-11 09:03:39.685 [WRN] Capillary touch count 1,482,300 exceeds 1,400,000",
+  "cause": "Capillary 수명 초과로 팁 마모 → 볼 형성 불량",
+  "action": "Capillary 교체 후 Bond force 캘리브레이션 실시. 이후 300 cycle 이상 없음",
+  "parts": [
+    "Capillary"
+  ],
+  "downtime_min": 45,
+  "status": "resolved",
+  "tags": [
+    "본딩",
+    "소모품"
+  ],
+  "deleted": false
+}

@@ -1,0 +1,100 @@
+# 테스트(Linux) → Windows exe 빌드. 결과물은 Actions 실행 화면의 Artifacts 에서 받음.
+name: build
+
+on:
+  push:
+    branches: ["**"]
+    paths-ignore: ["**.md"]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: 테스트 · 정답 세트 · 화면 타입 검사
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+
+      # src-tauri 는 default-members 에서 빠져 있어 여기선 core/store/service/cli 만
+      - name: cargo test
+        run: cargo test --release
+
+      - name: 정답 세트 (상위 5위 100%)
+        run: |
+          cp -r samples/share "$RUNNER_TEMP/share"
+          cargo run --release -q -p tdfix-cli -- --share "$RUNNER_TEMP/share" --index "$RUNNER_TEMP/index.sqlite" \
+            eval samples/golden.toml --min-hit5 1.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - name: 화면 빌드
+        working-directory: ui
+        run: |
+          npm ci
+          npm run check
+          npm run build
+
+  windows:
+    name: Windows exe
+    needs: test
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: Swatinem/rust-cache@v2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+
+      - name: npm ci
+        working-directory: ui
+        run: npm ci
+
+      # 저장소 루트에서 실행해야 src-tauri/tauri.conf.json 을 찾음. 화면 빌드는 beforeBuildCommand 가 함.
+      - name: 앱 빌드 (TDFix.exe)
+        run: node ui/node_modules/@tauri-apps/cli/tauri.js build --no-bundle
+
+      - name: CLI 빌드 (tdfix-cli.exe)
+        run: cargo build --release -p tdfix-cli
+
+      - name: 배포 폴더 만들기
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-win | Out-Null
+          Copy-Item target/release/TDFix.exe dist-win/
+          Copy-Item target/release/tdfix-cli.exe dist-win/
+          Copy-Item crates/core/default_patterns.toml dist-win/patterns.toml.example
+          Copy-Item README.md dist-win/
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TDFix-windows-x64
+          path: dist-win/
+          if-no-files-found: error
+
+      # 설치 파일(NSIS)은 선택. 실패해도 위 exe 는 그대로 받을 수 있음.
+      - name: 설치 파일 만들기 (선택)
+        continue-on-error: true
+        run: node ui/node_modules/@tauri-apps/cli/tauri.js bundle --bundles nsis
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TDFix-setup-windows-x64
+          path: target/release/bundle/nsis/*.exe
+          if-no-files-found: ignore

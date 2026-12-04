@@ -1,0 +1,25 @@
+{
+  "id": "01M3WAHC6012FSM7FDF9Y2VG0S",
+  "rev": 1,
+  "created_at": "2026-10-02T03:10:00+09:00",
+  "updated_at": "2026-10-02T03:10:00+09:00",
+  "author": "최동현",
+  "equip_model": "WB-A100",
+  "equip_unit": "6호기",
+  "process": "Wire Bond",
+  "error_codes": [
+    "E1650"
+  ],
+  "symptom": "XY 테이블 서보 알람으로 설비 정지",
+  "raw_log": "2026-10-02 02:55:41.000 [ERR] E1650 XY table servo alarm axis=X code=AL.16\n2026-10-02 02:55:42.137 [WRN] Encoder count error X: 0x1F3A\n2026-10-02 02:56:42.274 [INF] Servo reset ok\n2026-10-02 02:58:52.411 [ERR] E1650 XY table servo alarm axis=X code=AL.16",
+  "cause": "X축 엔코더 케이블 커넥터 접촉 불량",
+  "action": "엔코더 케이블 재체결 및 커넥터 고정, 서보 앰프 리셋",
+  "parts": [],
+  "downtime_min": 50,
+  "status": "workaround",
+  "tags": [
+    "서보",
+    "재발주의"
+  ],
+  "deleted": false
+}

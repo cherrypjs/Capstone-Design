@@ -1,0 +1,27 @@
+{
+  "id": "01KWCE47N0WXGNC37616AHEDQW",
+  "rev": 1,
+  "created_at": "2026-06-30T23:15:00+09:00",
+  "updated_at": "2026-06-30T23:15:00+09:00",
+  "author": "최동현",
+  "equip_model": "SAW-3",
+  "equip_unit": "2호기",
+  "process": "Saw",
+  "error_codes": [
+    "ERR52"
+  ],
+  "symptom": "블레이드 파손 감지로 정지",
+  "raw_log": "2026-06-30 22:58:10.000 [INF] Cut start ch1 index 2.510mm LOT GH55120\n2026-06-30 23:03:10.137 [ERR] ERR-52 Blade breakage detected (BBD) Z1\n2026-06-30 23:03:11.274 [WRN] Blade exposure 0.62mm, cut count 18,220\n2026-06-30 23:03:12.411 [INF] Spindle Z1 stop",
+  "cause": "블레이드 수명 초과 + 노출량 과다",
+  "action": "블레이드 교체, 블레이드 높이 셋업(BHS), 드레싱 후 커프 확인",
+  "parts": [
+    "Blade"
+  ],
+  "downtime_min": 40,
+  "status": "resolved",
+  "tags": [
+    "블레이드",
+    "소모품"
+  ],
+  "deleted": false
+}

@@ -1,0 +1,25 @@
+{
+  "id": "01KT3BH13071HYB77RE9BPGW6B",
+  "rev": 1,
+  "created_at": "2026-06-02T14:05:00+09:00",
+  "updated_at": "2026-06-02T14:05:00+09:00",
+  "author": "이수진",
+  "equip_model": "WB-A100",
+  "equip_unit": "5호기",
+  "process": "Wire Bond",
+  "error_codes": [
+    "E1023"
+  ],
+  "symptom": "Bond force 초과 알람, Capillary 교체해도 재발",
+  "raw_log": "2026-06-02 13:40:05.000 [INF] Lot start LOT CD20817 recipe=RCP-018\n2026-06-02 13:40:25.137 [ERR] E1023 Bond force over limit: 146.0g (limit 140.0g) unit=5\n2026-06-02 13:40:28.274 [WRN] USG output current low: 62mA (min 80mA)\n2026-06-02 13:40:30.411 [WRN] USG impedance out of range: 18.4ohm\n2026-06-02 13:40:46.548 [INF] Bond head stop",
+  "cause": "트랜스듀서(USG) 출력 저하로 접합 에너지 부족 → 압력 보상하며 Bond force 초과",
+  "action": "USG 트랜스듀서 체결 토크 재조정, USG 캘리브레이션. 임피던스 정상(9.8ohm) 복귀",
+  "parts": [],
+  "downtime_min": 90,
+  "status": "resolved",
+  "tags": [
+    "본딩",
+    "USG"
+  ],
+  "deleted": false
+}

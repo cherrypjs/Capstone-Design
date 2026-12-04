@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "메인 창: 기본 기능 + 폴더/파일 선택 대화상자",
+  "windows": ["main"],
+  "permissions": ["core:default", "dialog:allow-open"]
+}

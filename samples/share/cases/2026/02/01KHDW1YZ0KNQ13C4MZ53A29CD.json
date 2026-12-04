@@ -1,0 +1,24 @@
+{
+  "id": "01KHDW1YZ0KNQ13C4MZ53A29CD",
+  "rev": 1,
+  "created_at": "2026-02-14T19:45:00+09:00",
+  "updated_at": "2026-02-14T19:45:00+09:00",
+  "author": "박지훈",
+  "equip_model": "WB-A100",
+  "equip_unit": "3호기",
+  "process": "Wire Bond",
+  "error_codes": [
+    "E1044"
+  ],
+  "symptom": "EFO 에러, 볼이 안 만들어짐",
+  "raw_log": "2026-02-14 19:30:20.000 [ERR] E1044 EFO open: no spark current\n2026-02-14 19:30:22.137 [ERR] E1044 EFO open: no spark current\n2026-02-14 19:30:23.274 [INF] Free air ball not formed, stop",
+  "cause": "EFO 전극(wand) 끝단 마모·오염",
+  "action": "EFO wand 교체, 갭 0.5mm 재설정",
+  "parts": [
+    "EFO wand"
+  ],
+  "downtime_min": 35,
+  "status": "resolved",
+  "tags": [],
+  "deleted": false
+}

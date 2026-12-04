@@ -1,0 +1,24 @@
+{
+  "id": "01KPGD3NW0KA2MJDENPYE98CHK",
+  "rev": 1,
+  "created_at": "2026-04-18T22:40:00+09:00",
+  "updated_at": "2026-04-18T22:40:00+09:00",
+  "author": "박지훈",
+  "equip_model": "WB-A100",
+  "equip_unit": "1호기",
+  "process": "Wire Bond",
+  "error_codes": [
+    "E1107"
+  ],
+  "symptom": "와이어 피드 에러, 테일 짧음",
+  "raw_log": "2026-04-18 22:31:50.000 [ERR] E1107 Wire feed error: tail length short 0.21mm (min 0.30mm)\n2026-04-18 22:31:55.137 [WRN] Wire clamp open time 3.1ms\n2026-04-18 22:32:03.274 [ERR] E1107 Wire feed error: tail length short 0.19mm (min 0.30mm)\n2026-04-18 22:32:05.411 [INF] Auto retry 3/3 failed, machine stop",
+  "cause": "와이어 클램프 오염으로 와이어 미끄러짐",
+  "action": "와이어 클램프 IPA 청소, 와이어 스풀 텐션 재조정",
+  "parts": [],
+  "downtime_min": 25,
+  "status": "resolved",
+  "tags": [
+    "와이어"
+  ],
+  "deleted": false
+}

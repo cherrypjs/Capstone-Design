@@ -1,0 +1,26 @@
+{
+  "id": "01M88GAX70Q18SV8WJTQE5Z1NS",
+  "rev": 1,
+  "created_at": "2026-11-25T13:45:00+09:00",
+  "updated_at": "2026-11-25T13:45:00+09:00",
+  "author": "박지훈",
+  "equip_model": "TH-8",
+  "equip_unit": "2호기",
+  "process": "Test",
+  "error_codes": [
+    "ALM722"
+  ],
+  "symptom": "소켓 접촉 불량으로 오픈/쇼트 불량 증가",
+  "raw_log": "2026-11-25 13:30:00.000 [ERR] ALM-722 Socket contact fail site 3: open/short NG 14/100\n2026-11-25 13:30:05.137 [WRN] Contact resistance 2.8ohm (max 1.0ohm) site 3",
+  "cause": "포고핀 끝 오염·마모",
+  "action": "소켓 site 3 포고핀 교체, 소켓 클리닝 시트 3회",
+  "parts": [
+    "Pogo pin"
+  ],
+  "downtime_min": 30,
+  "status": "resolved",
+  "tags": [
+    "소켓"
+  ],
+  "deleted": false
+}
