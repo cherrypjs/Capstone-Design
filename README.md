@@ -20,7 +20,8 @@
 ### 설치·배포
 
 1. GitHub Actions 의 최신 실행 → Artifacts → **TDFix-windows-x64** 를 받는다.
-   (`TDFix.exe`, `tdfix-cli.exe`, `patterns.toml.example`, 이 문서)
+   (`TDFix.exe`, `tdfix-cli.exe`, `patterns.toml.example`, 이 문서, 체험용 `START-HERE.txt`·`sample-share`·`sample-logs`·`sample-history.csv`)
+   **혼자 먼저 써 보려면** 압축을 풀고 `START-HERE.txt` 대로: 설정에서 공유폴더를 `sample-share` 로 지정하면 샘플 33건으로 바로 검색해 볼 수 있다.
 2. `TDFix.exe` 를 팀 공유폴더의 `app\` 같은 곳에 두고, 각자 바탕화면에 바로가기를 만든다.
    설치 없이 실행된다. Windows 10/11 에 기본으로 들어 있는 WebView2 를 쓴다.
    (WebView2 가 없는 PC는 **TDFix-setup-windows-x64** 설치 파일을 쓰면 자동으로 설치된다.)

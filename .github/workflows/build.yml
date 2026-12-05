@@ -91,6 +91,12 @@ jobs:
           Copy-Item target/release/tdfix-cli.exe dist-win/
           Copy-Item crates/core/default_patterns.toml dist-win/patterns.toml.example
           Copy-Item README.md dist-win/
+          # 체험용: 받자마자 설정에서 sample-share 를 지정하면 검색해 볼 수 있게 (압축 해제 시 깨지지 않게 이름은 영문)
+          Copy-Item docs/START-HERE.txt dist-win/
+          Copy-Item -Recurse samples/share dist-win/sample-share
+          Copy-Item -Recurse samples/logs dist-win/sample-logs
+          Copy-Item samples/history.csv dist-win/sample-history.csv
+          Get-ChildItem -Recurse dist-win | Measure-Object | Select-Object -ExpandProperty Count
 
       - uses: actions/upload-artifact@v4
         with:
