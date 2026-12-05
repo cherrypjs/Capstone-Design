@@ -237,6 +237,13 @@ impl Store {
     }
 
     pub fn import_csv_bytes(&mut self, bytes: &[u8], opts: &ImportOptions) -> Result<ImportReport> {
+        // 중복 판단은 인덱스로 하므로 먼저 공유폴더와 맞춤 (누가 파일을 지우거나 되살렸을 수 있음).
+        // 공유폴더에 못 가면 미리 보기는 이 PC 사본 기준으로 계속, 실제 가져오기는 중단.
+        if let Err(e) = self.sync(SyncMode::Full) {
+            if !opts.dry_run {
+                return Err(e);
+            }
+        }
         self.index.refresh_config()?;
         let (rows, mut report) = import::parse_csv(bytes, opts, &self.index.cfg);
         let mut seen = std::collections::HashSet::new();

@@ -129,5 +129,6 @@ cargo run --release -p tdfix-cli -- --share /tmp/tdfix-bench synth 10000 && carg
 ### 검색 품질 회귀 테스트
 
 `samples/golden.toml` 은 "이 로그를 넣으면 이 케이스가 상위 5위 안에" 목록이다. `cargo test` 의
-`crates/store/tests/golden.rs` 와 CI 가 매번 확인한다. 정규화·점수 규칙을 바꿨다면 반드시 이 테스트를 통과시킬 것.
+`crates/store/tests/golden.rs` 와 CI 가 매번 확인한다. 샘플 33건만으로는 쉬워서, CI 는 같은 코드·문구를 쓰는
+합성 케이스 1만 건을 섞은 상태로도 한 번 더 평가한다 (상위 5위 90% 미만이면 실패). 정규화·점수 규칙을 바꿨다면 반드시 이 테스트를 통과시킬 것.
 파일럿에서 "못 찾은 검색"이 나오면 여기에 한 줄씩 추가한다.

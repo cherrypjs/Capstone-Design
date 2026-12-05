@@ -14,10 +14,14 @@ pub struct QueryTerms {
     pub fts: Vec<String>,
     /// LIKE '%..%' 로 찾을 검색어 (2글자 한글)
     pub like: Vec<String>,
+    /// 사람이 친 짧은 검색어의 단어들. 케이스가 이 중 몇 개를 담고 있는지(포함 비율)로 본문 점수를 매김.
+    /// 붙여 쓴 한글은 겹치는 2글자 조각으로 들어감. 로그 붙여넣기면 비어 있음.
+    pub cover: Vec<String>,
 }
 
 const MAX_FTS_TERMS: usize = 48;
 const MAX_LIKE_TERMS: usize = 8;
+const MAX_COVER_TERMS: usize = 16;
 
 /// 로그에 너무 흔해서 검색어로 쓸모없는 단어
 const STOPWORDS: &[&str] = &[
@@ -62,6 +66,7 @@ pub fn query_terms(cfg: &Config, text: &str) -> QueryTerms {
     let mut fts: Vec<String> = Vec::new();
     let mut like: Vec<String> = Vec::new();
     let mut generic: Vec<String> = Vec::new();
+    let mut cover: Vec<String> = Vec::new();
     let push = |v: &mut Vec<String>, s: String| {
         if !v.contains(&s) {
             v.push(s);
@@ -100,15 +105,23 @@ pub fn query_terms(cfg: &Config, text: &str) -> QueryTerms {
                     continue;
                 }
                 push(&mut fts, word.to_string());
+                if short_query && !(hangul && len >= 4) {
+                    push(&mut cover, word.to_string());
+                }
                 if hangul && short_query && len >= 4 {
-                    // 붙여 쓴 한글 ("진공센서") 은 3글자 조각과 2글자 조각으로도 찾음
+                    // 붙여 쓴 한글 ("진공센서") 은 3글자 조각과 2글자 조각으로도 찾음.
+                    // 2글자는 겹치게 자름: "에폭시번짐" → 에폭·폭시·시번·번짐 (2칸씩 끊으면 "번짐" 이 빠짐)
                     let chars: Vec<char> = word.chars().collect();
                     for w in chars.windows(3) {
                         push(&mut fts, w.iter().collect());
                     }
-                    for ch in chars.chunks(2) {
-                        if ch.len() == 2 {
-                            push(&mut like, ch.iter().collect());
+                    for w in chars.windows(2) {
+                        let piece: String = w.iter().collect();
+                        if GENERIC_KO.contains(&piece.as_str()) {
+                            push(&mut generic, piece);
+                        } else {
+                            push(&mut cover, piece.clone());
+                            push(&mut like, piece);
                         }
                     }
                 }
@@ -116,6 +129,7 @@ pub fn query_terms(cfg: &Config, text: &str) -> QueryTerms {
                 if GENERIC_KO.contains(&word) {
                     push(&mut generic, word.to_string());
                 } else {
+                    push(&mut cover, word.to_string());
                     push(&mut like, word.to_string());
                 }
             }
@@ -123,6 +137,7 @@ pub fn query_terms(cfg: &Config, text: &str) -> QueryTerms {
     }
     // "이상" 하나만 쳤으면 그거라도 찾음
     if like.is_empty() && fts.iter().all(|t| t.contains(' ')) {
+        cover.extend(generic.iter().cloned());
         like = generic;
     }
 
@@ -136,7 +151,8 @@ pub fn query_terms(cfg: &Config, text: &str) -> QueryTerms {
         fts = out;
     }
     like.truncate(MAX_LIKE_TERMS);
-    QueryTerms { fts, like }
+    cover.truncate(MAX_COVER_TERMS);
+    QueryTerms { fts, like, cover }
 }
 
 /// FTS5 MATCH 식: "a" OR "b" OR ... (따옴표로 감싸 특수문자 안전하게)
@@ -173,6 +189,14 @@ mod tests {
         assert!(t.fts.contains(&"진공센".to_string()));
         assert!(t.like.contains(&"센서".to_string()));
         assert!(!t.like.contains(&"이상".to_string())); // 흔한 말은 다른 단어가 있으면 뺌
+        // 붙여 쓴 말은 2글자를 겹치게 잘라 뒤쪽 단어도 들어감
+        let t = query_terms(&cfg, "에폭시번짐");
+        assert_eq!(t.like, vec!["에폭", "폭시", "시번", "번짐"]);
+        assert_eq!(t.cover, vec!["에폭", "폭시", "시번", "번짐"]);
+        let t = query_terms(&cfg, "캘리브레이션 오류");
+        assert_eq!(t.cover, vec!["캘리", "리브", "브레", "레이", "이션", "오류"]);
+        let t = query_terms(&cfg, "모터 이상음");
+        assert_eq!(t.cover, vec!["모터", "이상음"]);
     }
 
     #[test]

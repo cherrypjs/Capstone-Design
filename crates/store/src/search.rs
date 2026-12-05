@@ -20,8 +20,9 @@ use tdfix_core::{canonical_code, equip_key, Status};
 use crate::error::Result;
 use crate::index::{Index, IndexedRow};
 
-/// 짧은 한글 단어(LIKE) 포함 비율에 곱하는 값. 전부 포함이면 본문 점수의 80%
-const LIKE_FACTOR: f64 = 0.8;
+/// 사람이 친 짧은 한글 검색어에서 본문 점수 = 단어 포함 비율 × 0.7 + bm25(후보 안 0~1) × 0.3.
+/// bm25 는 후보 안 상대값이라 "에폭시" 만 맞는 짧은 글이 1.0 을 받음 → 포함 비율을 주로 봄.
+const COVER_WEIGHT: f64 = 0.7;
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 #[serde(default)]
@@ -83,7 +84,6 @@ pub struct SearchResponse {
 #[derive(Default)]
 struct Cand {
     bm25: Option<f64>,
-    like_hits: usize,
 }
 
 pub fn search(index: &Index, q: &SearchQuery, now: DateTime<FixedOffset>) -> Result<SearchResponse> {
@@ -144,7 +144,7 @@ pub fn search(index: &Index, q: &SearchQuery, now: DateTime<FixedOffset>) -> Res
     }
     for term in &terms.like {
         for rid in index.like_candidates(term, filter_model, opts.like_limit)? {
-            cands.entry(rid).or_default().like_hits += 1;
+            cands.entry(rid).or_default();
         }
     }
 
@@ -162,19 +162,15 @@ pub fn search(index: &Index, q: &SearchQuery, now: DateTime<FixedOffset>) -> Res
         unit_key: unit_key.clone(),
     };
 
+    // 짧은 한글 검색어(2글자 단어가 있는 경우)만 포함 비율로 매김. 로그·영문은 지금처럼 bm25.
+    let use_cover = !terms.like.is_empty() && !terms.cover.is_empty();
     let mut scored = Vec::with_capacity(rows.len());
     for row in rows {
         if Some(&row.case.id) == q.exclude_id.as_ref() {
             continue;
         }
-        let cand = cands.get(&row.rid);
         let bm = bm25_norm.get(&row.rid).copied().unwrap_or(0.0);
-        // 2글자 한글 단어 포함 비율. 부분 문자열이라 잡음이 있어 bm25 보다 조금 낮게 침
-        let like = match (cand, terms.like.len()) {
-            (Some(c), n) if n > 0 => LIKE_FACTOR * c.like_hits as f64 / n as f64,
-            _ => 0.0,
-        };
-        let text_score = bm.max(like);
+        let text_score = if use_cover { COVER_WEIGHT * coverage(&row.case, &terms.cover) + (1.0 - COVER_WEIGHT) * bm } else { bm };
         let s = score_case(
             &cfg.weights,
             &qf,
@@ -291,6 +287,28 @@ fn to_hit(
         matched_line_count,
         reasons,
     }
+}
+
+/// 검색어 단어 중 케이스 글(기종·코드·증상·원인·조치·로그·부품·태그)에 들어 있는 비율 0~1
+fn coverage(c: &tdfix_core::Case, words: &[String]) -> f64 {
+    if words.is_empty() {
+        return 0.0;
+    }
+    let doc = [
+        c.equip_model.as_str(),
+        c.equip_unit.as_str(),
+        c.process.as_str(),
+        &c.error_codes.join(" "),
+        c.symptom.as_str(),
+        c.cause.as_str(),
+        c.action.as_str(),
+        c.raw_log.as_str(),
+        &c.parts.join(" "),
+        &c.tags.join(" "),
+    ]
+    .join("\n")
+    .to_lowercase();
+    words.iter().filter(|w| doc.contains(w.as_str())).count() as f64 / words.len() as f64
 }
 
 fn ms(t0: Instant) -> f64 {

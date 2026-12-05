@@ -35,6 +35,16 @@ jobs:
           cargo run --release -q -p tdfix-cli -- --share "$RUNNER_TEMP/share" --index "$RUNNER_TEMP/index.sqlite" \
             eval samples/golden.toml --min-hit5 1.0
 
+      # 샘플 33건만으로는 쉬움 → 같은 코드·문구를 쓰는 합성 케이스 1만 건을 섞어도 맞히는지.
+      # 지금 26건 중 24건 (놓치는 2건은 코드·기종 없이 같은 문구가 수백 건인 질의라 구별 불가)
+      - name: 정답 세트 + 방해 케이스 1만 건 (상위 5위 90% 이상)
+        run: |
+          cp -r samples/share "$RUNNER_TEMP/stress"
+          cargo run --release -q -p tdfix-cli -- --share "$RUNNER_TEMP/stress" --index "$RUNNER_TEMP/stress.sqlite" --user 합성 \
+            synth 10000
+          cargo run --release -q -p tdfix-cli -- --share "$RUNNER_TEMP/stress" --index "$RUNNER_TEMP/stress.sqlite" \
+            eval samples/golden.toml --min-hit5 0.9
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22

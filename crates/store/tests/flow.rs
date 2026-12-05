@@ -333,3 +333,63 @@ fn offline_share_still_searches_local_cache() {
     assert!(matches!(s.create(&draft("X", "", "a", "", "b")), Err(StoreError::Io { .. })));
     assert!(s.sync(SyncMode::Quick).is_err());
 }
+
+#[test]
+fn compound_hangul_query_prefers_case_with_all_parts() {
+    // "에폭시번짐" 처럼 붙여 쓴 검색어: "번짐" 까지 들어 있는 케이스가 "에폭시" 만 있는 케이스보다 위
+    let share = tempfile::tempdir().unwrap();
+    let local = tempfile::tempdir().unwrap();
+    let mut s = pc(share.path(), local.path(), "a", "박준서");
+    let wrong = s.create(&draft("DA-200", "", "에폭시 도포량 부족", "", "노즐 교체")).unwrap();
+    let right = s
+        .create(&draft("DA-200", "", "에폭시 번짐 (블리드) 불량, 큐어 전 대기 시간 과다로 라인 정체", "", "큐어 대기 30분 이내로 운영 규칙 변경"))
+        .unwrap();
+    let r = s.search(&q("에폭시번짐")).unwrap();
+    let ids: Vec<&str> = r.hits.iter().map(|h| h.id.as_str()).collect();
+    assert_eq!(ids.first(), Some(&right.id.as_str()), "순위: {ids:?} (오답 {})", wrong.id);
+}
+
+#[test]
+fn csv_duplicate_check_follows_share_not_stale_index() {
+    // 가져온 케이스 파일을 누가 공유폴더에서 지웠는데 이 PC 인덱스는 아직 모르는 상태:
+    // 다시 가져올 때 "중복" 으로 건너뛰면 안 됨 (공유폴더 기준으로 판단)
+    let share = tempfile::tempdir().unwrap();
+    let local = tempfile::tempdir().unwrap();
+    let mut s = pc(share.path(), local.path(), "a", "박준서");
+    let csv = "날짜,장비,에러코드,증상,조치\n2025-03-02,WB-A100,E1023,본딩 압력 초과,Capillary 교체\n";
+    assert_eq!(s.import_csv_bytes(csv.as_bytes(), &ImportOptions::default()).unwrap().imported, 1);
+    std::fs::remove_dir_all(share.path().join("cases")).unwrap();
+    let again = s.import_csv_bytes(csv.as_bytes(), &ImportOptions { dry_run: true, ..Default::default() }).unwrap();
+    assert_eq!((again.imported, again.skipped_duplicate), (1, 0));
+}
+
+#[test]
+fn removed_folders_are_dropped_from_index() {
+    // 월 폴더 통째로 삭제(빠른 동기화로도 반영) → cases 폴더 통째로 삭제 → 되살리면 다시 들어옴
+    let share = tempfile::tempdir().unwrap();
+    let local = tempfile::tempdir().unwrap();
+    let mut s = pc(share.path(), local.path(), "a", "박준서");
+    let csv = "날짜,장비,에러코드,증상,조치\n\
+               2025-03-02,WB-A100,E1023,본딩 압력 초과,Capillary 교체\n\
+               2025-04-11,DA-200,ALM-102,진공 저하,패드 청소\n";
+    s.import_csv_bytes(csv.as_bytes(), &ImportOptions::default()).unwrap();
+    assert_eq!(s.status().unwrap().cases, 2);
+
+    let backup = local.path().join("backup");
+    std::fs::create_dir_all(&backup).unwrap();
+    std::fs::rename(share.path().join("cases/2025/03"), backup.join("03")).unwrap();
+    let r = s.sync(SyncMode::Quick).unwrap();
+    assert_eq!(r.removed, 1);
+    assert_eq!(s.status().unwrap().cases, 1);
+    assert!(s.search(&q("E1023")).unwrap().hits.is_empty());
+
+    std::fs::remove_dir_all(share.path().join("cases")).unwrap();
+    assert_eq!(s.sync(SyncMode::Quick).unwrap().removed, 1);
+    assert_eq!(s.status().unwrap().cases, 0);
+
+    // 백업에서 되살리면 빠른 동기화로 다시 들어옴 (예전 폴더 시각이 남아 건너뛰지 않음)
+    std::fs::create_dir_all(share.path().join("cases/2025")).unwrap();
+    std::fs::rename(backup.join("03"), share.path().join("cases/2025/03")).unwrap();
+    assert_eq!(s.sync(SyncMode::Quick).unwrap().added, 1);
+    assert_eq!(s.search(&q("E1023")).unwrap().hits.len(), 1);
+}

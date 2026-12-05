@@ -543,6 +543,11 @@ pub fn set_dir(conn: &Connection, rel: &str, mtime: i64) -> Result<()> {
     Ok(())
 }
 
+pub fn remove_dir(conn: &Connection, rel: &str) -> Result<()> {
+    conn.execute("DELETE FROM dirs WHERE rel_path=?1", [rel])?;
+    Ok(())
+}
+
 /// 한 사용자의 도움됨 기록을 통째로 교체
 pub fn replace_feedback(conn: &Connection, user: &str, records: &[(String, String)]) -> Result<()> {
     conn.execute("DELETE FROM helpful WHERE user=?1", [user])?;

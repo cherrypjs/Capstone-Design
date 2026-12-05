@@ -118,6 +118,8 @@ struct Walk<'a> {
     known: &'a HashMap<String, FileStamp>,
     known_dirs: &'a HashMap<String, i64>,
     seen: HashSet<String>,
+    /// 목록을 읽은 폴더 안에서 본 하위 폴더 (건너뛴 월 폴더 포함)
+    seen_dirs: HashSet<String>,
     listed_dirs: HashSet<String>,
     to_read: Vec<(String, FileStamp)>,
     dir_stamps: Vec<(String, i64)>,
@@ -145,6 +147,7 @@ fn walk_dir(w: &mut Walk, abs: &Path, rel: &str, depth: usize, rep: &mut SyncRep
         let Ok(ft) = entry.file_type() else { continue };
         let child_rel = format!("{}/{}", rel, name);
         if ft.is_dir() {
+            w.seen_dirs.insert(child_rel.clone());
             subdirs.push((entry.path(), child_rel));
         } else if name.ends_with(".json") {
             let Ok(meta) = entry.metadata() else { continue };
@@ -172,6 +175,24 @@ fn walk_dir(w: &mut Walk, abs: &Path, rel: &str, depth: usize, rep: &mut SyncRep
     }
 }
 
+/// 인덱스가 아는 경로(cases/2026/03/x.json)가 공유폴더에서 사라졌는지.
+/// 위 폴더부터 내려가며, 목록을 읽은 폴더에 다음 단계가 없으면 사라진 것. 목록을 못 읽은(또는 건너뛴) 폴더를 만나면 모름 → 유지.
+fn is_gone(w: &Walk, rel: &str, is_dir: bool) -> bool {
+    let parts: Vec<&str> = rel.split('/').collect();
+    for i in 1..parts.len() {
+        if !w.listed_dirs.contains(&parts[..i].join("/")) {
+            return false;
+        }
+        let child = parts[..=i].join("/");
+        let last = i == parts.len() - 1;
+        let present = if last && !is_dir { w.seen.contains(&child) } else { w.seen_dirs.contains(&child) };
+        if !present {
+            return true;
+        }
+    }
+    false
+}
+
 fn sync_cases(share: &Share, index: &mut Index, mode: SyncMode, rep: &mut SyncReport) -> Result<()> {
     let known = index.file_stamps("case")?;
     let known_dirs = index.dir_stamps()?;
@@ -180,12 +201,17 @@ fn sync_cases(share: &Share, index: &mut Index, mode: SyncMode, rep: &mut SyncRe
         known: &known,
         known_dirs: &known_dirs,
         seen: HashSet::new(),
+        seen_dirs: HashSet::new(),
         listed_dirs: HashSet::new(),
         to_read: Vec::new(),
         dir_stamps: Vec::new(),
     };
     let root = share.abs(CASES_DIR);
-    walk_dir(&mut w, &root, CASES_DIR, 0, rep);
+    // cases 폴더 자체가 없으면(공유폴더는 보이는데) 케이스가 전부 지워진 것. 네트워크 오류와 구분하려고 공유폴더를 다시 확인.
+    let root_gone = matches!(fs::metadata(&root), Err(e) if e.kind() == std::io::ErrorKind::NotFound) && share.root().is_dir();
+    if !root_gone {
+        walk_dir(&mut w, &root, CASES_DIR, 0, rep);
+    }
 
     // 파일 읽기는 트랜잭션 밖에서 (네트워크가 느려도 인덱스를 오래 잡지 않게)
     let mut loaded: Vec<(String, FileStamp, Option<Case>)> = Vec::new();
@@ -201,12 +227,9 @@ fn sync_cases(share: &Share, index: &mut Index, mode: SyncMode, rep: &mut SyncRe
         }
     }
 
-    // 사라진 파일: 이번에 목록을 읽은 폴더에 있던 것만 판단
-    let removed: Vec<&String> = known
-        .keys()
-        .filter(|rel| !w.seen.contains(*rel))
-        .filter(|rel| rel.rsplit_once('/').map(|(d, _)| w.listed_dirs.contains(d)).unwrap_or(false))
-        .collect();
+    // 사라진 파일·폴더. 목록을 못 읽은 폴더 아래는 판단하지 않음 (네트워크 오류로 인덱스를 지우지 않게)
+    let removed: Vec<&String> = known.keys().filter(|rel| root_gone || is_gone(&w, rel, false)).collect();
+    let removed_dirs: Vec<&String> = known_dirs.keys().filter(|rel| root_gone || is_gone(&w, rel, true)).collect();
 
     let cfg = index.cfg.clone();
     let tx = index.conn_mut().transaction_with_behavior(TransactionBehavior::Immediate)?;
@@ -226,6 +249,9 @@ fn sync_cases(share: &Share, index: &mut Index, mode: SyncMode, rep: &mut SyncRe
             }
         }
         index::set_file(&tx, rel, "case", *stamp)?;
+    }
+    for rel in &removed_dirs {
+        index::remove_dir(&tx, rel)?;
     }
     for (rel, m) in &w.dir_stamps {
         index::set_dir(&tx, rel, *m)?;
