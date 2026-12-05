@@ -18,9 +18,20 @@
       else refreshRecent();
       ready = true;
     })();
-    // 동기화는 백그라운드 스레드가 함. 화면은 상태만 주기적으로 읽음.
-    const t = setInterval(refreshStatus, 5000);
-    return () => clearInterval(t);
+    // 동기화는 백그라운드 스레드가 함. 화면은 상태만 주기적으로 읽음 (동기화 중이거나 아직 한 번도 안 했으면 1초, 평소 5초).
+    let stop = false;
+    let timer: ReturnType<typeof setTimeout>;
+    const poll = async () => {
+      await refreshStatus();
+      const st = app.status;
+      const busy = !!st?.sync.running || (!!st?.configured && !st.index?.last_sync);
+      if (!stop) timer = setTimeout(poll, busy ? 1000 : 5000);
+    };
+    timer = setTimeout(poll, 1000);
+    return () => {
+      stop = true;
+      clearTimeout(timer);
+    };
   });
 
   // 동기화로 새 케이스가 들어오면 자동완성 목록도 갱신
